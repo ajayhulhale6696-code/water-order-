@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Custom Water Bottle Orders</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      margin:0;
+      background: linear-gradient(135deg,#00c6ff,#0072ff);
+      overflow-x:hidden;
+    }
+
+    .container {
+      max-width:420px;
+      margin:40px auto;
+      background:#ffffff;
+      padding:20px;
+      border-radius:15px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease;
+    }
+
+    h2 {
+      text-align:center;
+      color:#0072ff;
+    }
+
+    p {
+      text-align:center;
+      font-size:14px;
+      color:#555;
+    }
+
+    input, select, textarea {
+      width:100%;
+      padding:10px;
+      margin:8px 0;
+      border-radius:8px;
+      border:1px solid #ccc;
+      transition:0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color:#0072ff;
+      box-shadow:0 0 8px rgba(0,114,255,0.4);
+    }
+
+    button {
+      width:100%;
+      padding:12px;
+      background:#0072ff;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Ripple Effect */
+    button:active::after {
+      content:'';
+      position:absolute;
+      width:200px;
+      height:200px;
+      background:rgba(255,255,255,0.4);
+      border-radius:50%;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      animation:ripple 0.6s linear;
+    }
+
+    @keyframes ripple {
+      from {transform:translate(-50%,-50%) scale(0);}
+      to {transform:translate(-50%,-50%) scale(3); opacity:0;}
+    }
+
+    /* Water Drops Background */
+    .drop {
+      position:absolute;
+      width:10px;
+      height:10px;
+      background:rgba(255,255,255,0.5);
+      border-radius:50%;
+      animation: drop 5s linear infinite;
+    }
+
+    @keyframes drop {
+      0% {transform:translateY(-100px);}
+      100% {transform:translateY(100vh);}
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- Water drops -->
+<div class="drop" style="left:10%; animation-delay:0s;"></div>
+<div class="drop" style="left:30%; animation-delay:1s;"></div>
+<div class="drop" style="left:50%; animation-delay:2s;"></div>
+<div class="drop" style="left:70%; animation-delay:3s;"></div>
+<div class="drop" style="left:90%; animation-delay:4s;"></div>
+
+<div class="container">
+  <h2>💧 Custom Water Bottle</h2>
+  <p>Hotels | Cafes | Apartments ke liye branding</p>
+
+  <form onsubmit="sendWhatsApp(); return false;">
+    
+    <input type="text" id="name" placeholder="Business Name" required>
+    <input type="text" id="person" placeholder="Contact Person" required>
+    <input type="tel" id="phone" placeholder="Mobile Number" required>
+
+    <select id="size">
+      <option>500ml</option>
+      <option>1 Litre</option>
+    </select>
+
+    <input type="number" id="qty" placeholder="Quantity" required>
+    <textarea id="msg" placeholder="Extra Message"></textarea>
+
+    <button type="submit">Order on WhatsApp</button>
+  </form>
+</div>
+
+<script>
+function sendWhatsApp() {
+  var name = document.getElementById("name").value;
+  var person = document.getElementById("person").value;
+  var phone = document.getElementById("phone").value;
+  var size = document.getElementById("size").value;
+  var qty = document.getElementById("qty").value;
+  var msg = document.getElementById("msg").value;
+
+  var url = "https://wa.me/918262881596?text="
+    + "Business Name: " + name + "%0a"
+    + "Contact: " + person + "%0a"
+    + "Phone: " + phone + "%0a"
+    + "Size: " + size + "%0a"
+    + "Quantity: " + qty + "%0a"
+    + "Message: " + msg;
+
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
